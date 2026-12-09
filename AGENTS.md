@@ -11,7 +11,7 @@ are in Korean.
 | `notes/<topic>/CONTEXT.md`  | Entry file of a topic: status, goal, starting point |
 | `notes/<topic>/plan.md`     | Milestones of a topic                               |
 | `notes/<topic>/mNN-<slug>/` | One milestone: marimo notebooks and `retro.md`      |
-| `templates/note/`           | Files that `nix flake init` copies into a new topic |
+| `templates/note/`           | Files that `new-topic` copies into a new topic      |
 | `devshell.nix`              | Shared shell with marimo and common tools           |
 | `packages/`, `overlays/`    | Nix packages that nixpkgs lacks                     |
 | `.agents/skills/`           | Skills for planning a topic and writing notebooks   |
