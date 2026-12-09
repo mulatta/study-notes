@@ -13,6 +13,11 @@ in
       "*.lock"
       "*.diff"
       ".gitignore"
+      ".agents/skills/anywidget-generator/**"
+      ".agents/skills/implement-paper/**"
+      ".agents/skills/jupyter-to-marimo/**"
+      ".agents/skills/marimo-notebook/**"
+      ".agents/skills/marimo-pair/**"
     ];
     formatter = {
       marimo-check = {
