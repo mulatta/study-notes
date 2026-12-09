@@ -18,13 +18,11 @@ def _(mo):
 
     이 노트북에서 할 연습을 적는다.
     """)
-    return
 
 
 @app.cell
 def _(mo):
     data_dir = mo.notebook_dir().parent / "data"
-    return (data_dir,)
 
 
 if __name__ == "__main__":
