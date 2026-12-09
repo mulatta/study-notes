@@ -70,7 +70,7 @@
       formatter = eachSystem (system: packages.${system}.formatter);
 
       devShells = eachSystem (system: {
-        default = import ./devshell.nix { pkgs = pkgsFor.${system}; };
+        default = import ./devshell.nix { pkgs = pkgsFor.${system}; } { };
       });
     in
     {

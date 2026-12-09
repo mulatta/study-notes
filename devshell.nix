@@ -1,10 +1,24 @@
 { pkgs }:
-pkgs.mkShellNoCC {
-  packages = [
-    (pkgs.python3.withPackages (ps: [
+{
+  python ? (_: [ ]),
+  packages ? [ ],
+}:
+let
+  pythonEnv = pkgs.python3.withPackages (
+    ps:
+    [
       ps.marimo
       ps.marimo-learn
-    ]))
-    pkgs.formatter
-  ];
+    ]
+    ++ python ps
+  );
+in
+pkgs.mkShellNoCC {
+  packages =
+    with pkgs;
+    [
+      pythonEnv
+      formatter
+    ]
+    ++ packages;
 }
