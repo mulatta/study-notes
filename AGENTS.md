@@ -18,9 +18,8 @@ are in Korean.
 
 ## Tasks
 
-- To start a topic, run
-  `mkdir notes/<topic> && cd notes/<topic> && nix flake init -t ../..#note`,
-  then use the `create-learning-path` skill.
+- To start a topic, run `nix run .#new-topic -- <topic>`. The name is
+  kebab-case.
 - To continue a topic, read its `CONTEXT.md` first.
 - To add a package to a topic, edit `notes/<topic>/shell.nix`. Do not edit
   `devshell.nix` for one topic.

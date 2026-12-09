@@ -13,8 +13,9 @@ Write every file in Korean.
 - `notes/<topic>/CONTEXT.md` and `notes/<topic>/sources.md`
 - `notes/<topic>/plan.md`, empty on a new topic
 
-If `notes/<topic>/` does not exist, stop and tell the user to run
-`mkdir notes/<topic> && cd notes/<topic> && nix flake init -t ../..#note`.
+If `notes/<topic>/` does not exist, run `nix run .#new-topic -- <topic>` from
+the repository root with a kebab-case name, and tell the user to run
+`direnv allow` in the new folder.
 
 ## Workflow
 

@@ -117,7 +117,7 @@
 
       templates.note = {
         path = ./templates/note;
-        description = "A study topic: run inside an empty notes/<topic>/";
+        description = "A study topic; in this repository, run nix run .#new-topic -- <topic>";
       };
 
       checks = eachSystem (
@@ -127,6 +127,7 @@
           devshell-default = devShells.${system}.default;
           devshell-template-note = noteShell pkgsFor.${system} ./templates/note/shell.nix;
           formatting = formatter.${system}.check self;
+          new-topic = pkgsFor.${system}.callPackage ./packages/new-topic/test.nix { };
         }
       );
     };
