@@ -32,13 +32,10 @@
       packageNames = builtins.attrNames (
         lib.filterAttrs (_name: type: type == "directory") (builtins.readDir ./packages)
       );
-
       packagePath = name: ./packages + "/${name}/package.nix";
 
       isPythonPackage = name: (builtins.functionArgs (import (packagePath name))) ? buildPythonPackage;
-
       pythonPackageNames = lib.filter isPythonPackage packageNames;
-
       otherPackageNames = lib.filter (name: !isPythonPackage name) packageNames;
 
       overlay = import ./overlays {
@@ -69,20 +66,53 @@
 
       formatter = eachSystem (system: packages.${system}.formatter);
 
-      devShells = eachSystem (system: {
-        default = import ./devshell.nix { pkgs = pkgsFor.${system}; } { };
-      });
+      noteNames =
+        if builtins.pathExists ./notes then
+          builtins.attrNames (
+            lib.filterAttrs (
+              name: type: type == "directory" && builtins.pathExists (./notes + "/${name}/shell.nix")
+            ) (builtins.readDir ./notes)
+          )
+        else
+          [ ];
+
+      noteShell =
+        pkgs: path:
+        import path {
+          inherit pkgs;
+          mkShell = import ./devshell.nix { inherit pkgs; };
+        };
+
+      devShells = eachSystem (
+        system:
+        let
+          pkgs = pkgsFor.${system};
+        in
+        {
+          default = import ./devshell.nix { inherit pkgs; } { };
+        }
+        // lib.genAttrs noteNames (name: noteShell pkgs (./notes + "/${name}/shell.nix"))
+      );
     in
+    assert lib.assertMsg (
+      !lib.elem "default" noteNames
+    ) "notes/default is reserved for the root devShell";
     {
       inherit packages devShells formatter;
 
       overlays.default = overlay;
+
+      templates.note = {
+        path = ./templates/note;
+        description = "A study topic: run inside an empty notes/<topic>/";
+      };
 
       checks = eachSystem (
         system:
         lib.mapAttrs' (name: pkg: lib.nameValuePair "pkgs-${name}" pkg) packages.${system}
         // {
           devshell-default = devShells.${system}.default;
+          devshell-template-note = noteShell pkgsFor.${system} ./templates/note/shell.nix;
           formatting = formatter.${system}.check self;
         }
       );

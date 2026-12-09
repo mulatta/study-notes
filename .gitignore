@@ -2,3 +2,7 @@
 .direnv/
 result
 result-*
+
+# Notes
+data/
+__marimo__/
