@@ -6,3 +6,7 @@ result-*
 # Notes
 data/
 __marimo__/
+
+# Tracked here despite the global ignore
+!AGENTS.md
+!CLAUDE.md
