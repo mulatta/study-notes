@@ -102,6 +102,19 @@
 
       overlays.default = overlay;
 
+      templates.default = {
+        path = lib.fileset.toSource {
+          root = ./.;
+          fileset = lib.fileset.difference ./. (
+            lib.fileset.unions [
+              (lib.fileset.maybeMissing ./notes)
+              (lib.fileset.maybeMissing ./.github)
+            ]
+          );
+        };
+        description = "Study workspace skeleton without notes";
+      };
+
       templates.note = {
         path = ./templates/note;
         description = "A study topic: run inside an empty notes/<topic>/";
